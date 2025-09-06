@@ -1,6 +1,6 @@
 Class lab to Design Network for a School and Build in Packet Tracer.
 
-## 1. Design Addressing
+## 0. Design Addressing
 
 For this lab, your assigned network is:
 
@@ -15,3 +15,16 @@ For this lab, your assigned network is:
 | 140 | StuLab2 | 35 | 10.27.12.64/26 | 255.255.255.192 | 10.27.12.65 |
 | 200 | StuWireless | 900 | 10.27.0.0/22 | 255.255.252.0 | 10.27.0.1 |
 | 210 | FSWireless | 650 | 10.27.4.0/22 | 255.255.252.0 | 10.27.4.1 |
+
+### 1. Edge Configuration - use the following guidelines:
+
+Configure Edge Switches
+
+* Add vlans to the vlan database
+    * 100 and 110 to all
+    * 130 (Lab1) in East-02 switch only
+    * 140 (Lab2) in West-02 switch only
+* All edge switches assigned VLAN 100 (FacStaff) on ports 4-12 
+* All edge switches assigned VLAN 110 (Student) on ports 13-20
+* East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
+* West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
