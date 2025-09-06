@@ -19,7 +19,6 @@ For this lab, your assigned network is:
 ### 1. Edge Configuration - use the following guidelines:
 
 Configure Edge Switches
-
 * Add vlans to the vlan database
     * 100 and 110 to all
     * 130 (Lab1) in East-02 switch only
@@ -28,3 +27,16 @@ Configure Edge Switches
 * All edge switches assigned VLAN 110 (Student) on ports 13-20
 * East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
 * West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
+
+Configure End User Devices
+
+* Assign FacStaff PC's IP's from VLAN 100 (make sure netmask and gateway are correct)
+* Assign Student PC's IP's from VLAN 110
+* Assign Lab PC's appropriate IP's
+
+Connect Devices to Edge Switch
+* Connect devices with Copper to appropriate ports
+
+Verification that Step 1 is complete:
+* Ping devices on same vlan and same switch
+* Not able to ping different vlans or different switch
