@@ -27,6 +27,7 @@ Configure Edge Switches
 * All edge switches assigned VLAN 110 (Student) on ports 13-20
 * East-Edge-02 assigned VLAN 130 (Lab1) on ports 21-24
 * West-Edge-02 assigned VLAN 140 (Lab2) on ports 21-24
+    * Use commands _(config)interface range FastEthernet0/x-y_ to configure range and _(config-if-range) switchport access vlan x_ to define the vlan for all ports
 
 Configure End User Devices
 
