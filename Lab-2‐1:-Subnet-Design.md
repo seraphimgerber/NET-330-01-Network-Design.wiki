@@ -69,3 +69,12 @@ We will use the EAST-Core Switch as the Router
 * Assign the router addresses from the table in step 1 to:
 * VLANs 100, 110, 130, 140 to East-Core
     * Use commands _(config)ip routing_ to turn on routing on multilayer switches, _(config)interface vlan x_, and _(config-if)ip address [ROUTER ADDRESS] [SUBNET MASK]_
+
+###5.  Configure East-West Trunk
+
+* Configure Gigabit Ethernet 0/1 on both East and West core switches as trunk ports for defined vlans
+* Copper "cross-over" connector to connect those trunk ports
+
+Verification: You should be able to ping between all devices!
+
+LAB Submission: Working Packet Tracer File
