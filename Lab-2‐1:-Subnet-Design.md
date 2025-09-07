@@ -41,3 +41,12 @@ Connect Devices to Edge Switch
 Verification that Step 1 is complete:
 * Ping devices on same vlan and same switch
 * Not able to ping different vlans or different switch
+
+### 2. Configure Trunking
+
+Configure trunk ports for Core switches
+* Add vlans 100, 110, 130, and 140 to the vlan database on Core Switches
+* Configure FastEthernet 0/1 and 0/2 as trunk ports for the appropriate vlans
+
+Configure trunk ports for Edge switches
+* Configure FastEthernet 0/1 as trunk port for the appropriate vlans
