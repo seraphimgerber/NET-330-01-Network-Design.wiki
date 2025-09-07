@@ -1,6 +1,8 @@
+## Lab 2-1: Subnet Design
+
 Class lab to Design Network for a School and Build in Packet Tracer.
 
-## 0. Design Addressing
+### 0. Design Addressing
 
 For this lab, your assigned network is:
 
@@ -47,6 +49,23 @@ Verification that Step 1 is complete:
 Configure trunk ports for Core switches
 * Add vlans 100, 110, 130, and 140 to the vlan database on Core Switches
 * Configure FastEthernet 0/1 and 0/2 as trunk ports for the appropriate vlans
+    * Use commands _(config-if) switchport mode trunk_ and _(config-if) switchport trunk allowed vlan x_
 
 Configure trunk ports for Edge switches
 * Configure FastEthernet 0/1 as trunk port for the appropriate vlans
+    * Use commands _(config-if) switchport mode trunk_ and _(config-if) switchport trunk allowed vlan x_
+
+### 3. Connect Edge Switches to Core
+
+Create Cross-over cable connection between edge switch and core switch trunk ports
+
+Verification: You should now be able to ping between two systems on the same VLAN on different switches
+
+### 4. Enable Routing
+
+The Core Switches are multi-layer and can route
+We will use the EAST-Core Switch as the Router
+* Enable routing on the the East-Core Switch
+* Assign the router addresses from the table in step 1 to:
+* VLANs 100, 110, 130, 140 to East-Core
+    * Use commands _(config)ip routing_ to turn on routing on multilayer switches, _(config)interface vlan x_, and _(config-if)ip address [ROUTER ADDRESS] [SUBNET MASK]_
