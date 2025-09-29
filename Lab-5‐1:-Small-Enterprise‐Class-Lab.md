@@ -58,8 +58,8 @@ Pre-Lab:
     * switchport trunk allowed vlan 10,20,40
     * interface FastEthernet0/2
     * switchport trunk encapsulation dot1q
-    * switchport mode tunk
-    * swithcport trunk allowed vlan 10,20,40
+    * switchport mode trunk
+    * switchport trunk allowed vlan 10,20,40
     * interface FastEthernet0/3
     * switchport trunk encapsulation dot1q
     * switchport mode trunk
@@ -67,15 +67,48 @@ Pre-Lab:
     * copy run start
 
 2. North-Core Switch
+* Add VLANs
+    * enable
+    * conf t
+    * vlan 10
+    * name Clinic
+    * vlan 20
+    * name Visitor
+    * vlan 30
+    * name Office
+    * vlan 40
+    * name Counseling
+* Configure trunk ports to connect router and edge switch
+    * interface FastEthernet0/1
+    * switchport mode trunk
+    * switchport trunk allowed vlan 10,20,30,40
+    * copy run start
 
 3. North Wing Switch
+* Assign 6 ports to Clinic
+* Assign 4 ports to Visitor
+* Assign ports to Office
+* Configure trunk port to connect core switch
 
 4. Data-Center-Core Switch
+* Only uses VLAN 1
+* Connect Data-Center-Core to Router
 
 5. DHCP Server
+* Assign DHCP server proper address
+* Create DHCP pools for the client VLANs
+* Remember to turn DHCP Service "On" in the PT services window
+* Connect server to Data Center Core switch
 
 6. North Wing Edge Clients
+* You should now have DHCP working so it should be easy
+* Make sure connecting to the correct ports for the VLAN
 
 7. DNS Server
-
-
+* Assign appropriate IP address to the DNS server
+* Connect to Data-Center-Core
+* Enable DNS services
+* Create A Records for your two servers:
+    ns.station-number-word.com (e.g. ns.twelve.com)
+    dhcp.station-number-word.com (e.g. dhcp.twelve.com)
+* Update DHCP server to assign DNS server to clients
