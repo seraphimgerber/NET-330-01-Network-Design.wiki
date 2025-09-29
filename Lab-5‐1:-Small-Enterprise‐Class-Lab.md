@@ -21,3 +21,21 @@ Pre-Lab:
 
 ### 2. Cisco Packet Tracer Design
 
+
+### 3. Build
+
+1. Hospital Router 
+
+2. North-Core Switch
+
+3. North Wing Switch
+
+4. Data-Center-Core Switch
+
+5. DHCP Server
+
+6. North Wing Edge Clients
+
+7. DNS Server
+
+
