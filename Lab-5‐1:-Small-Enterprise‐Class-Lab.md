@@ -27,6 +27,7 @@ Pre-Lab:
 
 1. Hospital Router 
 -Enable Routing
+
    -enable
    -conf t
    -ip routing
