@@ -26,11 +26,10 @@ Pre-Lab:
 ### 3. Build
 
 1. Hospital Router 
--Enable Routing
-
-   -enable
-   -conf t
-   -ip routing
+*Enable Routing
+    *enable
+    *conf t
+    *ip routing
 -Add VLANs to Router
 
 -Add IP addresses to VLAN interfaces
