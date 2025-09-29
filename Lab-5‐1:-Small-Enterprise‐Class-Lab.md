@@ -109,6 +109,6 @@ Pre-Lab:
 * Connect to Data-Center-Core
 * Enable DNS services
 * Create A Records for your two servers:
-    ns.station-number-word.com (e.g. ns.twelve.com)
-    dhcp.station-number-word.com (e.g. dhcp.twelve.com)
+    * ns.station-number-word.com (e.g. ns.twelve.com)
+    * dhcp.station-number-word.com (e.g. dhcp.twelve.com)
 * Update DHCP server to assign DNS server to clients
