@@ -21,6 +21,7 @@ Pre-Lab:
 
 ### 2. Cisco Packet Tracer Design
 
+<img width="1260" height="669" alt="image" src="https://github.com/user-attachments/assets/862f79aa-a341-4685-b15f-102a1dadf0cc" />
 
 ### 3. Build
 
