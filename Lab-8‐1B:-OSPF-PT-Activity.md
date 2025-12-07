@@ -31,5 +31,47 @@ This is required to demonstrate it is your own PT file in the screenshots
     Tell it to advertise on Area 0 all its (the router you are on) directly connected networks 
         #(config-router) network network_address wildcard_mask area 0
 
+### Border-Router
+```
+router ospf 1
+network 10.27.1.0 0.0.0.7 area 0
+```
+
+### Datacenter-Router
+```
+router ospf 1
+network 10.27.1.0 0.0.0.7 area 0
+network 10.27.1.20 0.0.0.3 area 0
+network 10.27.1.32 0.0.0.3 area 0
+```
+
+### East-Router
+```
+router ospf 1
+network 10.27.1.20 0.0.0.3 area 0
+network 10.27.20.0 0.0.0.255 area 0
+```
+
+### West-Router
+```
+router ospf 1
+network 10.27.1.32 0.0.0.3 area 0
+network 10.27.40.0 0.0.0.255 area 0
+```
+
 5. Goal is to have East PC Ping West PC 
+
+6. Submit Screenshots:
+
+* Successful ping of East and West PC
+<img width="549" height="49" alt="image" src="https://github.com/user-attachments/assets/4ee7e082-4869-4114-9cde-8a307dddb446" />
+
+* Output of "sh ip route" on Data Center Router (this should show that all of the networks are in the table, with East and West acquired through OSPF)
+<img width="568" height="312" alt="image" src="https://github.com/user-attachments/assets/f4afa763-6592-49d6-86bd-cced5e14ce7e" />
+
+* Output of "sh ip route" on East Router
+<img width="590" height="288" alt="image" src="https://github.com/user-attachments/assets/f3f49c6f-add2-4c7b-a01c-33fd08b27eff" />
+
+* Output of "sh ip route" on West Router
+<img width="572" height="282" alt="image" src="https://github.com/user-attachments/assets/ce97a126-e9f4-4818-bf98-5dd0dc5a7c3e" />
 
