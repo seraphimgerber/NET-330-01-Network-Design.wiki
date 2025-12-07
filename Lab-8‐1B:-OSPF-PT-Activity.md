@@ -1,11 +1,8 @@
-##  Lab 8-1B: OSPF PT Activity 
-
 In this individual lab, you will configure OSPF for a small enterprise with 4 routers.
 
 <img width="438" height="328" alt="image" src="https://github.com/user-attachments/assets/10c90352-24ca-48f5-9ef0-7b8ff38e1a2e" />
 
 Use the following table for IP addressing of your devices and networks. X is the number of your birthdate.
-
 
 Network Name | Network Address | Subnet Mask | Default Gateway | Router acting as Gateway
 -- | -- | -- | -- | --
