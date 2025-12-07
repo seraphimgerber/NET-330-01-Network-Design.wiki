@@ -1,5 +1,3 @@
-## OSPF Authentication Assignment
-
 1. Research OSPF authentication and submit the following:
 
 A paragraph in your own words on potential security issues related to OSPF if authentication is not used:
