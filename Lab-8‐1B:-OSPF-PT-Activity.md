@@ -74,4 +74,3 @@ network 10.27.40.0 0.0.0.255 area 0
 
 * Output of "sh ip route" on West Router
 <img width="572" height="282" alt="image" src="https://github.com/user-attachments/assets/ce97a126-e9f4-4818-bf98-5dd0dc5a7c3e" />
-
