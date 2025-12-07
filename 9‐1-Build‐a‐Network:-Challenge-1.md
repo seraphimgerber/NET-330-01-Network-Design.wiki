@@ -25,6 +25,16 @@ Recommended Steps and Hints
 * Ports need to be assigned to the correct vlan
 * make sure you are able to ping adjacent interfaces before moving on
 
+2. Configuring Routing
+
+* We are using OSPF to build routing tables - no static routes are needed
+* Remember - routing configuration is a multi-step process
+* Turn on routing (multi-layer switches only)
+* Create ospf instance
+* Configure instance to advertise all directly connected networks
+* OSPF config uses wildcard notation for subnet masks
+* All laptops should be able to ping each other
+
 ## MTL-Router
 ```
 enable
@@ -120,16 +130,6 @@ router ospf 1
  network 172.16.6.0 0.0.0.255 area 202
  network 172.16.10.0 0.0.0.255 area 202
 ```
-
-2. Configuring Routing
-
-* We are using OSPF to build routing tables - no static routes are needed
-* Remember - routing configuration is a multi-step process
-* Turn on routing (multi-layer switches only)
-* Create ospf instance
-* Configure instance to advertise all directly connected networks
-* OSPF config uses wildcard notation for subnet masks
-* All laptops should be able to ping each other
 
 Submit:
 
