@@ -67,6 +67,8 @@ Ping between the Champlain Server and Middlebury Server in both directions to ge
 
 "show crypto ipsec sa" should now show some encrypted packets in the stats.
 
+# 1 - Configure IP Addresses 
+
 ## Champlain Router
 ```
 enable
@@ -99,9 +101,92 @@ no shutdown
 exit
 ```
 
+## VTEL ISP Router
+```
+enable
+conf t
+
+interface fastethernet 0/0
+ip address 216.93.144.254 255.255.255.0
+no shutdown
+exit
+
+interface fastethernet 0/1
+ip address 140.230.18.254 255.255.255.0
+no shutdown
+exit
+```
+
+# 2 - Configure Default Routes
+
+## Champlain Router
+```
+ip route 0.0.0.0 0.0.0.0 216.93.144.254
+exit
+```
+
+## Middlebury Router
+```
+ip route 0.0.0.0 0.0.0.0 140.230.18.254
+exit
+```
+
+## VTEL ISP Router
+```
+ip route 172.16.84.0 255.255.255.0 216.93.144.1
+ip route 192.168.25.0 255.255.255.0 140.230.18.1
+exit
+```
+
+# 3 - Configure IPSEC VPN
+
+## Champlain Router
+```
+access-list 110 permit ip 172.16.84.0 0.0.0.255 192.168.25.0 0.0.0.255
+crypto isakmp policy 10
+encryption aes 256
+authentication pre-share
+group 5
+crypto isakmp key NET330 address 140.230.18.1
+crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+crypto map VPN-MAP 10 ipsec-isakmp
+description VPN connection to Middlebury
+set peer 140.230.18.1
+set transform-set VPN-SET
+match address 110
+interface fastethernet 0/0
+crypto map VPN-MAP
+```
+
+## Middlebury Router
+```
+access-list 110 permit ip 192.168.25.0 0.0.0.255 172.16.84.0 0.0.0.255
+crypto isakmp policy 10
+encryption aes 256
+authentication pre-share
+group 5
+crypto isakmp key NET330 address 216.93.144.1
+crypto ipsec transform-set VPN-SET esp-aes esp-sha-hmac
+crypto map VPN-MAP 10 ipsec-isakmp
+description VPN connection to Champlain
+set peer 216.93.144.1
+set transform-set VPN-SET
+match address 110
+interface fastethernet 0/0
+crypto map VPN-MAP
+```
+
+## VTEL ISP Router
+```
+
+```
+
 SUBMIT: Screenshots showing the full output of "show crypto ipsec sa" from both the Champlain and Middlebury Router showing that packets were encrypted/decrypted
+<img width="542" height="336" alt="image" src="https://github.com/user-attachments/assets/4853a937-f9fe-43fd-bb6a-ee3ec5b10842" />
+<img width="536" height="339" alt="image" src="https://github.com/user-attachments/assets/4a11104a-d716-44fe-8953-f2cb09875527" />
+
 
 ---
 ## Packet Tracer File
 
-**[]()**
+**[IPSEC-ClassLab-Start.pkt](https://github.com/seraphimgerber/NET-330-01-Network-Design/blob/main/Week%2013/IPSEC-ClassLab-Start.pkt)**
