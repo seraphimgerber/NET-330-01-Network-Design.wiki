@@ -8,10 +8,8 @@ NOTE: There is a Typo in the Activity File - PC5's IP starts with 192.168 (there
 
 Enable password is: cisco
  
-
 Skip Step 4 (VTY line)
 ISP network is 200.200.200.0/24
- 
 
 Lab Goals:
 
@@ -44,6 +42,63 @@ go to the PC command line
 Telnet 192.168.20.200 25
 Will show "Trying 192.168.20.200...Open" if port is open
 Ctrl and the "]" key will cancel telnet
+
+## Router 3 
+```
+enable
+conf t
+
+ip access-list standard STND-1
+ deny 192.168.11.0 0.0.0.255
+ permit any
+
+interface Serial0/0/0
+ ip access-group STND-1 in
+
+end
+write memory
+```
+
+## Router 2
+```
+enable
+conf t
+
+ip access-list extended EXTEND-1
+ deny ip 192.168.10.0 0.0.0.255 host 200.200.200.1
+ permit ip any any
+
+interface Serial0/0/0
+ ip access-group EXTEND-1 out
+
+end
+write memory
+```
+
+## Router 1
+```
+enable
+conf t
+
+ip access-list extended FILE_SERVER_ACL
+ deny ip 200.200.200.0 0.0.0.255 host 192.168.20.210
+ permit ip any any
+
+interface FastEthernet0/1
+ ip access-group FILE_SERVER_ACL in
+
+ip access-list extended MAIL_SERVER_ACL
+ permit tcp any host 192.168.20.200 eq 25
+ deny ip any host 192.168.20.200
+ permit ip any any
+
+interface FastEthernet0/1
+ ip access-group MAIL_SERVER_ACL in
+
+end
+write memory
+```
+
 Submission:
 
 Screenshots With Your Name or other Identifier present-
@@ -58,4 +113,4 @@ Config of R1 showing the Bonus ACLs
 ---
 ## Packet Tracer File
 
-**[EXT-ACL](https://github.com/seraphimgerber/NET-330-01-Network-Design/blob/main/Week%2011/EXT-ACL.pka)**
+**[EXT-ACL.pka](https://github.com/seraphimgerber/NET-330-01-Network-Design/blob/main/Week%2011/EXT-ACL.pka)**
