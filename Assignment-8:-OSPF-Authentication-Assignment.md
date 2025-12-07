@@ -63,3 +63,8 @@ router ospf 1
 ```
 
 Configure OSPF Authentication in the Packet Tracer file from the class lab. Submit the Packet Tracer file with OSPF Authentication in effect.
+
+---
+## Packet Tracer File
+
+**[NET-330-Lab-OSPF-Authentication.pkt](https://github.com/seraphimgerber/NET-330-01-Network-Design/blob/main/Week%208/NET-330-Lab-OSPF-Authentication.pkt)**
