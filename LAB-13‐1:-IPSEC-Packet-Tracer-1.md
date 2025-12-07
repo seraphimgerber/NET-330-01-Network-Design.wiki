@@ -182,7 +182,9 @@ crypto map VPN-MAP
 ```
 
 SUBMIT: Screenshots showing the full output of "show crypto ipsec sa" from both the Champlain and Middlebury Router showing that packets were encrypted/decrypted
+
 <img width="542" height="336" alt="image" src="https://github.com/user-attachments/assets/4853a937-f9fe-43fd-bb6a-ee3ec5b10842" />
+
 <img width="536" height="339" alt="image" src="https://github.com/user-attachments/assets/4a11104a-d716-44fe-8953-f2cb09875527" />
 
 
