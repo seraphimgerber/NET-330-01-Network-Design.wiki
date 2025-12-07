@@ -148,4 +148,4 @@ Screenshot of User Laptop pinging Montreal Laptop
 ---
 ## Packet Tracer File
 
-**[]()**
+**[Build-a-Net-with-BGP-Challenge-1.pkt](https://github.com/seraphimgerber/NET-330-01-Network-Design/blob/main/Week%209/Build-a-Net-with-BGP-Challenge-1.pkt)**
