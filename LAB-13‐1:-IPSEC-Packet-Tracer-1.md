@@ -67,6 +67,38 @@ Ping between the Champlain Server and Middlebury Server in both directions to ge
 
 "show crypto ipsec sa" should now show some encrypted packets in the stats.
 
+## Champlain Router
+```
+enable
+conf t
+
+interface fastethernet 0/1
+ip address 172.16.84.1 255.255.255.0
+no shutdown
+exit
+
+interface fastethernet 0/0
+ip address 216.93.144.1 255.255.255.0
+no shutdown
+exit
+```
+
+## Middlebury Router
+```
+enable
+conf t
+
+interface fastethernet 0/1
+ip address 192.168.25.1 255.255.255.0
+no shutdown
+exit
+
+interface fastethernet 0/0
+ip address 140.230.18.1 255.255.255.0
+no shutdown
+exit
+```
+
 SUBMIT: Screenshots showing the full output of "show crypto ipsec sa" from both the Champlain and Middlebury Router showing that packets were encrypted/decrypted
 
 ---
