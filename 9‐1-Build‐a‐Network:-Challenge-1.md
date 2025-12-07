@@ -134,12 +134,15 @@ router ospf 1
 Submit:
 
 Screenshot of  "sh ip route" on BTV-Router
+
 <img width="573" height="270" alt="image" src="https://github.com/user-attachments/assets/4a02e586-08b1-4a7f-a0ee-9785f90c8c9e" />
 
 Screenshot of "sh ip route" on MTL-Router
+
 <img width="574" height="269" alt="image" src="https://github.com/user-attachments/assets/10efdfea-8da1-4f59-aa0e-5ba9bcdf674d" />
 
 Screenshot of User Laptop pinging Montreal Laptop
+
 <img width="543" height="47" alt="image" src="https://github.com/user-attachments/assets/4d5e147d-65c0-40cc-ae03-d5262f012027" />
 
 ---
